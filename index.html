@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Certified Time Waster™ — Deluxe Edition</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: #fff8e9;
+            color: #242424;
+            font-family: system-ui, Arial, sans-serif
+        }
+
+        header {
+            padding: 20px 7vw;
+            background: #ffdf4d;
+            border-bottom: 4px solid #242424;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .logo {
+            font-weight: 1000;
+            font-size: 14px;
+            letter-spacing: 1px
+        }
+
+        .stamp {
+            border: 2px solid #242424;
+            padding: 7px 10px;
+            font-weight: 900;
+            transform: rotate(2deg);
+            font-size: 11px
+        }
+
+        main {
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 0 20px
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 28px
+        }
+
+        .tag {
+            display: inline-block;
+            background: #ff7d62;
+            padding: 7px 12px;
+            border: 2px solid #242424;
+            font-weight: 900;
+            transform: rotate(-2deg);
+            font-size: 12px
+        }
+
+        h1 {
+            font-size: clamp(40px, 8vw, 76px);
+            line-height: .98;
+            letter-spacing: -4px;
+            margin: 18px 0 12px
+        }
+
+        h1 span {
+            color: #ff634e;
+            text-shadow: 3px 3px #242424
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #555;
+            max-width: 620px;
+            margin: auto;
+            line-height: 1.6
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px
+        }
+
+        .card {
+            background: white;
+            border: 3px solid #242424;
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 5px 5px 0 #242424
+        }
+
+        .wide {
+            grid-column: 1/-1
+        }
+
+        .card h2 {
+            font-size: 19px;
+            margin: 0 0 7px
+        }
+
+        .desc {
+            color: #686868;
+            font-size: 13px;
+            margin: 0 0 14px;
+            line-height: 1.5
+        }
+
+        .btn {
+            border: 2px solid #242424;
+            background: #ffdf4d;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 3px 3px 0 #242424;
+            transition: .12s
+        }
+
+        .btn:active {
+            transform: translate(3px, 3px);
+            box-shadow: none
+        }
+
+        .coral {
+            background: #ff8069
+        }
+
+        .blue {
+            background: #a9d9ff
+        }
+
+        .green {
+            background: #a8e6b0
+        }
+
+        .purple {
+            background: #d7baff
+        }
+
+        .result {
+            font-size: 21px;
+            font-weight: 850;
+            line-height: 1.4;
+            min-height: 76px;
+            margin: 12px 0 16px
+        }
+
+        .tiny {
+            font-size: 12px;
+            color: #777
+        }
+
+        .controls {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap
+        }
+
+        select,
+        input {
+            width: 100%;
+            border: 2px solid #242424;
+            border-radius: 10px;
+            padding: 11px;
+            font-size: 15px;
+            background: #fff
+        }
+
+        .fieldrow {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin: 8px 0
+        }
+
+        #arena {
+            height: 180px;
+            border: 2px dashed #aaa;
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            background: #fffdf7
+        }
+
+        .pop {
+            position: absolute;
+            border: 0;
+            background: none;
+            font-size: 36px;
+            cursor: pointer;
+            transform: translate(-50%, -50%);
+            animation: wobble .5s infinite alternate
+        }
+
+        @keyframes wobble {
+            to {
+                rotate: 12deg;
+                scale: 1.15
+            }
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #242424;
+            color: white;
+            padding: 11px 16px;
+            border-radius: 30px;
+            display: none;
+            font-weight: 800;
+            z-index: 5
+        }
+
+        .meter {
+            height: 13px;
+            background: #eee;
+            border: 2px solid #242424;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 12px 0
+        }
+
+        .fill {
+            height: 100%;
+            width: 0;
+            background: #ff8069;
+            transition: width .3s
+        }
+
+        .footer {
+            text-align: center;
+            padding: 35px 10px;
+            color: #777;
+            font-size: 12px
+        }
+
+        @media(max-width:650px) {
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            .wide {
+                grid-column: auto
+            }
+
+            h1 {
+                letter-spacing: -2px
+            }
+
+            main {
+                margin: 24px auto
+            }
+
+            .fieldrow {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">🤡 CERTIFIED TIME WASTER™</div>
+        <div class="stamp">DELUXE EDITION · 100% UNPRODUCTIVE</div>
+    </header>
+    <main>
+        <section class="hero">
+            <div class="tag">URGENTLY UNIMPORTANT</div>
+            <h1>WELCOME TO<br><span>PROCRASTI-NATION.</span></h1>
+            <p>More nonsense. More buttons. More ways to avoid doing absolutely anything useful. Welcome back, legend.
+            </p>
+        </section>
+        <section class="grid">
+            <article class="card">
+                <h2>🧠 1. Excuse Generator</h2>
+                <p class="desc">Choose your situation and generate a world-class excuse.</p>
+                <select id="excuseType">
+                    <option value="general">General life excuses</option>
+                    <option value="study">Why didn't you study?</option>
+                    <option value="late">Why are you late?</option>
+                    <option value="reply">Why didn't you reply?</option>
+                    <option value="work">Why isn't the work done?</option>
+                    <option value="sleep">Why did you wake up late?</option>
+                </select>
+                <div class="result" id="excuse">My brain is currently updating. Please wait...</div><button
+                    class="btn coral" id="excuseBtn">Generate excuse ↻</button>
+            </article>
+            <article class="card">
+                <h2>🔮 2. Future Predictor</h2>
+                <p class="desc">Choose a category. Receive a prediction with absolutely no evidence.</p>
+                <select id="fortuneType">
+                    <option value="random">Surprise me</option>
+                    <option value="love">Love life</option>
+                    <option value="career">Career & money</option>
+                    <option value="today">Your day</option>
+                    <option value="chaos">Unexpected chaos</option>
+                </select>
+                <div class="result" id="fortune">Your future is loading...</div><button class="btn blue"
+                    id="fortuneBtn">Predict my future</button>
+            </article>
+            <article class="card">
+                <h2>🥊 3. Roast Me Gently</h2>
+                <p class="desc">Pick your roast intensity. Friendly fire only.</p>
+                <select id="roastLevel">
+                    <option value="soft">Soft roast 🧁</option>
+                    <option value="medium">Medium roast 🌶️</option>
+                    <option value="spicy">Spicy roast 🔥</option>
+                </select>
+                <div class="result" id="roast">You look like you open the fridge and forget your mission.</div><button
+                    class="btn coral" id="roastBtn">Roast me again</button>
+            </article>
+            <article class="card">
+                <h2>💘 4. Love Calculator</h2>
+                <p class="desc">Enter two names. Trust the highly unqualified algorithm.</p>
+                <div class="fieldrow"><input id="name1" placeholder="Your name"><input id="name2"
+                        placeholder="Their name"></div>
+                <button class="btn" id="loveBtn">Calculate compatibility</button>
+                <div class="result" id="loveResult">Compatibility: emotionally unavailable%</div>
+            </article>
+            <article class="card wide">
+                <h2>🪰 5. Slap the Fly</h2>
+                <p class="desc">Catch the fly before it escapes. Choose a difficulty.</p>
+                <select id="flyDifficulty">
+                    <option value="15">Normal mode · 15 seconds</option>
+                    <option value="10">Speed mode · 10 seconds</option>
+                    <option value="25">Relaxed mode · 25 seconds</option>
+                </select>
+                <div id="arena">
+                    <div style="position:absolute;inset:0;display:grid;place-items:center;color:#aaa;font-weight:800"
+                        id="arenaHint">Press START. Defend your room.</div><button class="pop" id="fly"
+                        style="display:none">🪰</button>
+                </div>
+                <div class="controls" style="justify-content:space-between;margin-top:12px"><button class="btn green"
+                        id="flyStart">START THE WAR</button><b id="flyScore">Score: 0 / 10 · --s</b></div>
+            </article>
+            <article class="card">
+                <h2>🧾 6. Official Life Status</h2>
+                <p class="desc">An extremely unofficial report on your current condition.</p>
+                <select id="statusType">
+                    <option value="random">Full diagnosis</option>
+                    <option value="student">Student edition</option>
+                    <option value="sleep">Sleep schedule</option>
+                    <option value="romantic">Romantic edition</option>
+                    <option value="tech">Tech support edition</option>
+                </select>
+                <div class="result" id="status">Status: 3% battery, 2% motivation, 900% overthinking.</div><button
+                    class="btn blue" id="statusBtn">Refresh my status</button>
+            </article>
+            <article class="card">
+                <h2>🫶 7. Compliment Machine</h2>
+                <p class="desc">Because even professional time-wasters need appreciation.</p>
+                <div class="result" id="compliment">You have excellent potential for doing great things... after one
+                    more scroll.</div><button class="btn purple" id="complimentBtn">Give me a compliment</button>
+            </article>
+            <article class="card">
+                <h2>🤔 8. Would You Rather?</h2>
+                <p class="desc">Difficult questions. Zero useful consequences.</p>
+                <div class="result" id="would">Would you rather have unlimited free food or unlimited free travel?</div>
+                <button class="btn" id="wouldBtn">Next impossible choice</button>
+            </article>
+            <article class="card wide">
+                <h2>🧪 9. Random Useless Fact</h2>
+                <p class="desc">Knowledge that will not help you pass your next exam.</p>
+                <div class="result" id="fact">A group of flamingos is called a flamboyance.</div><button
+                    class="btn coral" id="factBtn">Teach me something useless</button>
+            </article>
+        </section>
+        <div class="footer">THIS WEBSITE DOES NOT IMPROVE YOUR LIFE. IT JUST MAKES THE WAITING MORE ENTERTAINING. ✨
+        </div>
+    </main>
+    <div id="toast"></div>
+    <script>
+        const $ = s => document.querySelector(s), pick = a => a[Math.floor(Math.random() * a.length)];
+        const excuses = {
+            general: ["My brain is currently updating. Please wait.", "I was about to, but my chair looked emotionally supportive.", "My productivity is on airplane mode.", "I'm waiting for the right background music.", "The task and I are currently not on speaking terms.", "I had a plan. Then I took a nap. The end.", "I'm not lazy. I'm on energy-saving mode.", "My motivation went out to buy milk and never returned.", "I would explain, but the explanation is still buffering.", "I am operating on a very limited edition of energy.", "I made a to-do list. Then I lost the will to do it.", "The universe asked me to take a break. Who am I to argue?", "I was busy preparing to be productive.", "My focus has left the group chat.", "I accidentally entered a side quest."],
+            study: ["I studied mentally. The books were just there for emotional support.", "The syllabus and I have agreed to see other people.", "I was waiting for knowledge to download automatically.", "I opened the book, but the book opened a new trauma.", "My brain said '404: information not found'.", "I studied the table of contents. That's technically a start.", "I was revising in my dreams. Very realistic.", "The chapter was too powerful. I needed time to recover.", "I made a timetable. I think that's where the studying happened.", "I was giving my neurons a rest day.", "I tried studying, but one notification started a documentary-length distraction.", "My pen ran out of motivation."],
+            late: ["I wasn't late. I arrived in a different time zone.", "Traffic was moving slower than my life decisions.", "My alarm and I are currently in a toxic relationship.", "I left on time, but time left without me.", "Google Maps said 10 minutes. It forgot to mention my destiny.", "I was testing whether punctuality is real.", "My shoes were not emotionally ready.", "I had to negotiate with my bed. It was a tough meeting.", "I got stuck in a very important conversation with the mirror.", "The universe added a loading screen."],
+            reply: ["I replied in my head. Didn't you receive it?", "I was crafting a reply worthy of a national award.", "My phone was on silent. So was my personality.", "I saw it, thought about replying, and entered another dimension.", "I didn't ignore you. I gave your message time to mature.", "I was waiting for the perfect emoji.", "My thumbs were on annual leave.", "I opened the chat and forgot my entire vocabulary.", "I was composing a reply in 4K. Rendering takes time.", "The message is still in my emotional drafts."],
+            work: ["The work is 90% complete. The remaining 90% is a small detail.", "I was checking whether the deadline was serious.", "My laptop needed a motivational speech.", "The file is ready in an alternate universe.", "I have a strong relationship with the task. We just haven't met yet.", "I was optimizing the process by not starting it.", "The progress is invisible but spiritually significant.", "I accidentally saved my effort as a draft.", "I was waiting for inspiration. It sent a meeting request.", "The task is on my vision board."],
+            sleep: ["I hit snooze so the alarm wouldn't feel lonely.", "My bed submitted a very convincing counter-offer.", "I was asleep in the interest of national energy conservation.", "I closed my eyes for five minutes. Time betrayed me.", "My dream had a cliffhanger. I had to finish the episode.", "The blanket had me in a legally binding hug.", "I was charging my human battery. Fast charging failed.", "Morning came without sending a calendar invite.", "My sleep schedule is an abstract art project."]
+        };
+        const fortunes = {
+            love: ["Someone will think about you today. It could be you. Stay humble.", "Your romantic future contains 3 emojis and one confusing text.", "A mysterious person will enter your life. They may be a food delivery rider.", "Your crush may notice you. In a group photo. From far away.", "Love is in the air. Check if the window is open.", "Your soulmate is typing... then deleting... then typing again.", "A heart emoji is approaching your destiny. Prepare yourself.", "The stars say: communicate clearly. The stars are tired of guessing."],
+            career: ["You will become successful. First, please locate your pending assignments.", "A great opportunity is coming. It may be a discount notification.", "Your future boss will love your skills. Especially your ability to survive deadlines.", "Money is coming. It may be a refund of 12 taka.", "Your career path is bright, but currently under construction.", "A promotion is possible. From professional sleeper to senior sleeper.", "Your laptop will witness greatness. And 47 open tabs."],
+            today: ["Today you will find something you lost. Probably your phone. While holding it.", "A snack-related opportunity will appear before sunset.", "You will laugh at something stupid. This prediction is already working.", "Your day will improve after a good meal. Trust the science.", "An unexpected plot twist: you might actually finish one task.", "Someone will ask 'ki obostha?' and you will say 'choltesey'.", "Today has main-character energy, but the budget is supporting cast."],
+            chaos: ["A pigeon somewhere knows your secrets.", "Your next yawn will be contagious. Even to someone reading this.", "You will open an app and forget why. The prophecy is strong.", "A random song will unlock a memory you forgot existed.", "Your future contains a suspicious amount of snacks.", "Beware of the third notification. It may be an OTP.", "A chair will squeak at the exact wrong moment."]
+        };
+        const roasts = {
+            soft: ["You look like you open the fridge and forget your mission.", "Your brain has 37 tabs open and one is playing music.", "You are a limited edition. Mostly because the factory paused production.", "Your alarm clock has trust issues because of you.", "You have the energy of a phone at 2% battery."],
+            medium: ["Your screen time has a screen time problem.", "You say '5 minutes' like it's a legally binding lie.", "Even your shadow needs a break from following you.", "Your Wi-Fi is more connected than your life plans.", "You procrastinate so much, even tomorrow is worried.", "Your to-do list is basically historical fiction.", "You have more unfinished plans than a software beta."],
+            spicy: ["If common sense were Wi-Fi, you'd be in airplane mode.", "Your brain's customer support has permanently closed.", "You're proof that loading screens can become people.", "Your motivation is so missing, even detectives gave up.", "You could trip over a wireless connection.", "Your future self just blocked you for making more promises.", "You bring people together. Mostly to ask what happened."]
+        };
+        const statuses = {
+            student: ["Student status: 2% attendance, 98% academic confidence based on vibes.", "CGPA loading... please do not turn off the student.", "Assignment status: submitted emotionally, pending physically.", "Brain RAM: 2GB. Tabs open: 86. System crash imminent.", "Currently majoring in last-minute survival.", "Syllabus: 14 chapters. Confidence: one YouTube short.", "Exam preparation: I know the questions exist."],
+            sleep: ["Sleep schedule: sponsored by random midnight thoughts.", "Your pillow knows more about your life than your friends.", "Bedtime: negotiable. Wake-up time: fictional.", "Circadian rhythm has left the chat.", "Sleep debt: please contact customer support."],
+            romantic: ["Relationship status: waiting for a 'good morning' notification.", "Heart storage: 99% full. 1% reserved for snacks.", "Romantic energy: composing messages, deleting messages.", "Love language: food delivery and remembering tiny details.", "Currently emotionally attached to a playlist."],
+            tech: ["Error 404: motivation not found.", "Battery: 4%. Background apps: overthinking.exe.", "System update required: touch grass version 2.0.", "Too many tabs open. One is definitely playing music.", "Your brain has stopped responding. Wait or close the task?"]
+        };
+        const compliments = ["You have excellent potential for doing great things... after one more scroll.", "Your ability to keep going deserves a little applause.", "You make ordinary moments a little more interesting.", "You have a very rare talent: making people smile without even trying.", "You are somebody's favourite notification.", "You deserve the same kindness you give other people.", "Your vibe is a limited-edition collector's item.", "You survived every weird day so far. That's a solid achievement.", "You have main-character potential. Budget may vary.", "You are doing better than your inner critic's reviews suggest."];
+        const woulds = ["Would you rather have unlimited free food or unlimited free travel?", "Would you rather read minds or become invisible for 10 minutes a day?", "Would you rather never charge your phone or never need sleep?", "Would you rather go back 5 years or see 5 years into the future?", "Would you rather have a pause button for life or a rewind button?", "Would you rather only whisper or only shout for a week?", "Would you rather always be 10 minutes early or 20 minutes late?", "Would you rather have a personal chef or a personal driver?", "Would you rather give up memes or give up music for a month?", "Would you rather fight one horse-sized duck or 100 duck-sized horses?", "Would you rather accidentally send every thought as a text or never send a text again?", "Would you rather have unlimited money but no free time, or unlimited free time but average money?"];
+        const facts = ["A group of flamingos is called a flamboyance.", "Octopuses have three hearts.", "Bananas are berries, but strawberries aren't botanical berries.", "Wombat poop is cube-shaped.", "A day on Venus is longer than its year.", "Sharks are older than trees, evolutionarily speaking.", "Sea otters sometimes hold hands while floating.", "The Eiffel Tower can become slightly taller in hot weather.", "Cows have best friends and can get stressed when separated.", "A cloud can weigh hundreds of tonnes.", "The dot over a lowercase i or j is called a tittle.", "Some turtles can breathe through their rear end.", "A shrimp's heart is located in its head area.", "Scotland's national animal is the unicorn.", "A group of crows is sometimes called a murder."];
+        $('#excuseBtn').onclick = () => $('#excuse').textContent = pick(excuses[$('#excuseType').value]);
+        $('#fortuneBtn').onclick = () => { let t = $('#fortuneType').value; $('#fortune').textContent = pick(t === 'random' ? Object.values(fortunes).flat() : fortunes[t]) };
+        $('#roastBtn').onclick = () => $('#roast').textContent = pick(roasts[$('#roastLevel').value]);
+        $('#statusBtn').onclick = () => { let t = $('#statusType').value; $('#status').textContent = pick(t === 'random' ? Object.values(statuses).flat() : statuses[t]) };
+        $('#complimentBtn').onclick = () => $('#compliment').textContent = pick(compliments);
+        $('#wouldBtn').onclick = () => $('#would').textContent = pick(woulds);
+        $('#factBtn').onclick = () => $('#fact').textContent = pick(facts);
+        $('#loveBtn').onclick = () => { let a = $('#name1').value.trim(), b = $('#name2').value.trim(); if (!a || !b) { $('#loveResult').textContent = "Please enter two names. Even fake science needs data."; return } let seed = [...(a + b).toLowerCase()].reduce((s, c) => s + c.charCodeAt(0), 0); let n = 35 + (seed * 17 % 66); let msg = n > 90 ? "Wedding playlist loading. Inform the relatives!" : n > 80 ? "Power couple energy. Protect this Wi-Fi connection." : n > 70 ? "Cute potential detected. Snacks recommended." : n > 55 ? "The algorithm sees chemistry... maybe from a science lab." : "The algorithm needs more data. Try sharing fries."; $('#loveResult').textContent = `${a} + ${b} = ${n}% 💘 ${msg}` };
+        let score = 0, seconds = 15, interval = null, active = false;
+        function moveFly() { let r = $('#arena').getBoundingClientRect(); $('#fly').style.left = (20 + Math.random() * (r.width - 40)) + 'px'; $('#fly').style.top = (20 + Math.random() * (r.height - 40)) + 'px' }
+        function endGame() { active = false; clearInterval(interval); $('#fly').style.display = 'none'; $('#arenaHint').style.display = 'grid'; $('#arenaHint').textContent = score >= 10 ? "🏆 YOU ARE THE FLY SLAYER. THE ROOM IS SAFE." : "🪰 THE FLY HAS FILED A COMPLAINT."; $('#flyStart').textContent = 'PLAY AGAIN'; $('#flyScore').textContent = `Final score: ${score} / 10 · ${seconds}s left` }
+        $('#flyStart').onclick = () => { clearInterval(interval); score = 0; seconds = Number($('#flyDifficulty').value); active = true; $('#arenaHint').style.display = 'none'; $('#fly').style.display = 'block'; $('#flyStart').textContent = 'WAR IN PROGRESS'; $('#flyScore').textContent = `Score: 0 / 10 · ${seconds}s`; moveFly(); interval = setInterval(() => { seconds--; $('#flyScore').textContent = `Score: ${score} / 10 · ${seconds}s`; if (seconds <= 0 || score >= 10) endGame() }, 1000) };
+        $('#fly').onclick = () => { if (!active) return; score++; $('#flyScore').textContent = `Score: ${score} / 10 · ${seconds}s`; if (score >= 10) endGame(); else moveFly() };
+    </script>
+</body>
+
+</html>'''
